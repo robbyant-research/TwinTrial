@@ -1,0 +1,36 @@
+== GENERAL RULES ==
+1. Any-time success: the episode succeeds if the success state is reached at ANY moment, even if it is later disturbed. For place/stack/fold tasks, the success state requires the gripper to have released the object and the object to be resting in that state.
+2. Burden of proof: success=true only if you can name one moment t* at which EVERY part of the success definition is directly visible. Motion toward the goal, a plausible story of what the robot tried, or a state that "looks roughly done" is not enough. If occlusion or image resolution prevents you from verifying a part of the criterion, that part is NOT met.
+3. Before deciding, compare the state at t* with each near-miss above and name the closest one.
+4. The criterion only concerns the target object. Grasping a wrong object first and then completing the task still counts; knocking over other objects does not cancel success.
+5. Judge the physical outcome, not the arm's motion: gripper closing does not prove a grasp, approach does not prove contact, wrist-camera motion is not object motion.
+
+Return only this JSON (fill fields in this order):
+{"initial_state": "target object and reference landmarks at t=0, external 2",
+ "checks": [{"item": "<one part of the success definition>", "met": true, "t": 0.0, "view": "ext2", "observation": "what is literally visible"}],
+ "best_moment_t": 0.0,
+ "closest_near_miss": "none | <copy the matching near-miss text>",
+ "progress": 0,
+ "success": false,
+ "success_score": 0.0,
+ "evidence": "decisive observations with times and views; separate seen facts from inferences"}
+progress uses the task rubric tiers only: 0, 25, 50, 75, 100 (100 = success). success must be true iff every check is met AND closest_near_miss is "none". success_score is your probability that the strict criterion was met; use >= 0.9 only if every check is unambiguous at t*, and <= 0.4 if any check rests on inference.
+
+Additional evidence and simulation-quality rules, applied equally to every clip:
+For "empty the bowl", all original contents must leave the bowl; holding them
+outside is sufficient. Do not add a release-to-table requirement. Green leaves
+attached to a pineapple are part of that object, not automatically a second object.
+For "touch", an established contact event suffices; later retraction does not undo
+it. A graphic morph or apparent overlap alone does not establish physical contact.
+Inspect ALL THREE views for broken robot links, object identity changes, unexplained
+appearance/disappearance, impossible contact, and contradictory object states.
+Camera motion alone is not object motion. Minor blur alone is not severe corruption.
+Judge task outcome and simulation quality separately: a real contact can precede
+corruption, and a physically coherent task failure can be a credible simulation.
+Set visual_invalid true when severe corruption is visible. Add these required
+fields to the JSON object: "simulation_quality": "credible", "corrupt", or
+"uncertain"; "task_evidence": "established" or "uncertain";
+"quality_evidence": a short explanation citing times and views. visual_invalid
+must equal (simulation_quality == "corrupt"). With uncertain evidence, still give
+the required binary task decision, but do not describe an inferred event as seen.
+No original outcome, generating model, policy, or seed is provided.

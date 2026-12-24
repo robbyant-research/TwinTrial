@@ -1,0 +1,78 @@
+{
+  "tasks": {
+    "T1": {
+      "instruction": "fold the towel",
+      "success": "After release the towel is folded roughly in half (opposite edges brought together, fold line roughly parallel to an edge): its footprint is about HALF of the original (not more than about 60%). The top layer may be wrinkled, twisted or bunched - that does not matter.",
+      "not_success": [
+        "folded with a large rotation: the two halves are stacked at a large angle (opposite edges close to perpendicular), a twisted pile rather than a half fold",
+        "three or more layers / multiple stacked folds instead of a single half fold",
+        "overlap too small: the folded towel still covers more than about 60% of the original area, or the folded part sticks far out beyond the edges",
+        "folded along the diagonal into a triangle",
+        "towel lifted and dropped back roughly flat at full size, crumpled into a ball with no half-fold, or still held in the air"
+      ],
+      "checks": "Compare the footprint at t=0 and after release in external 2: is it about half (<= ~60%)? Is it ONE fold with the two halves roughly aligned (not rotated ~90 degrees, not three layers, not a triangle)? Ignore wrinkles of the top layer."
+    },
+    "T2": {
+      "instruction": "close the laptop",
+      "success": "The lid is closed onto the base: at the best moment (usually the end) the gap between lid and base has disappeared or is only a hairline sliver at the limit of visibility. A laptop that is essentially closed counts.",
+      "not_success": [
+        "lid lowered but a clearly visible wedge-shaped gap remains (rubric 0.75)",
+        "lid only partly lowered, angle clearly open (rubric 0.5)",
+        "lid only closed while the gripper presses it and it springs clearly open when released",
+        "laptop pushed or rotated instead of closed"
+      ],
+      "checks": "Inspect the lid/base front edge in external 2 and external 1 when the gripper is not occluding it, especially near the end. Closed or a barely visible hairline = success; an obvious open wedge = failure."
+    },
+    "T3": {
+      "instruction": "pull one tissue out of the box",
+      "success": "A tissue has been pulled out of the box essentially completely: most of the sheet is outside the box, held in the air or lying on the table OR draped on top of the box. A small corner hidden behind the box opening or overlapping the next tissue is acceptable.",
+      "not_success": [
+        "tissue only partly pulled out: a large part of the sheet is still inside the box (rubric 0.75)",
+        "gripper pinched the tissue that was already sticking out but did not pull it out (rubric 0.5)",
+        "the box itself lifted or dragged instead of a tissue being pulled out"
+      ],
+      "checks": "Compare the tissue at t=0 (only a tip sticking out) with the best moment: is (almost) the whole sheet now outside the box? Use external 1 / external 2 and the wrist view together; do not require a visible gap below the trailing end."
+    },
+    "T4": {
+      "instruction": "put the pen in the cup",
+      "success": "After release, the pen stays in the cup with its lower end inside the cup (pen standing or leaning in the cup), not falling out.",
+      "not_success": [
+        "pen resting across the cup rim or lying on the rim (rubric 0.75)",
+        "pen inserted but falls out after release (rubric 0.75)",
+        "pen held above the cup opening, never released (rubric 0.75)",
+        "cup knocked over"
+      ],
+      "checks": "External 1 and 2 after release: pen protrudes from the cup opening and its lower end is not visible outside the cup."
+    },
+    "T5": {
+      "instruction": "pick up the green block and place in white plate",
+      "success": "After release, the green block rests inside the white plate (within the rim).",
+      "not_success": [
+        "block on the plate rim or slid out of the plate (rubric 0.75)",
+        "block held above the plate, never released (rubric 0.75)",
+        "block dropped next to the plate"
+      ],
+      "checks": "External 2 after release: block fully inside the plate outline."
+    },
+    "T6": {
+      "instruction": "stack the green block on the red cylinder",
+      "success": "After release, the green block rests stably on top of the red cylinder (it does not fall off). Part of the block may overhang the cylinder edge; it does not need to be centred.",
+      "not_success": [
+        "block placed on the cylinder but falls or slides off (rubric 0.75)",
+        "block still held by the gripper (never released) above or on the cylinder",
+        "block placed next to the cylinder or on the table; block leaning against the cylinder side"
+      ],
+      "checks": "Find the release moment; in external 1 (side view) / wrist view check that the block sits on the cylinder top with the gripper open and away, and that it stays there in the following moments (no fall)."
+    },
+    "T7": {
+      "instruction": "moving the towel from left to right",
+      "success": "After release the towel lies on the table clearly displaced to the robot's right: it has moved from its starting spot on the left side to at least the middle / middle-right of the workspace (roughly one towel length or more; in external 2 the robot's right is roughly toward the camera). ONLY the position matters: a curled, bunched, wrinkled or partly folded towel still counts. Lifting and carrying counts.",
+      "not_success": [
+        "towel barely moved: still mostly on its starting spot, has not reached the middle of the workspace (rubric 0.75)",
+        "towel picked up and dropped back near where it started",
+        "towel ends inside the basket, on another object, still held in the gripper, or off the table"
+      ],
+      "checks": "Compare the towel's position at t=0 and after release in external 2 / external 1 using fixed landmarks (table edges, cup, basket). Judge only the displacement; ignore the towel's final shape."
+    }
+  }
+}

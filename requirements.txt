@@ -1,0 +1,8 @@
+diffsynth==2.2.4
+diffusers==0.37.1
+av==17.0.1
+scipy==1.15.3
+openpi-client @ https://github.com/Physical-Intelligence/openpi/archive/650c5b0283a49c42784fb5055a0507da2c6d347d.zip#subdirectory=packages/openpi-client
+einops==0.8.1
+transformers==4.57.1
+huggingface_hub==0.36.0
